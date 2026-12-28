@@ -155,7 +155,8 @@ pip install PySide6 "unicorn>=2"
 ```sh
 python carplay-core/build.py --app .
 python tests/test_page.py
-APP_PKG=build/pkg python carplay-core/tests/test_unit.py
+python carplay-core/build.py --app . --fake30
+python tests/unit.py
 ```
 
 ## Licence
