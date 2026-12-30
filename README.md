@@ -22,6 +22,9 @@ What is different from Lysview:
 
 These are the app's own pages, rendered on a PC. While CarPlay runs, its picture fills the whole area instead; there is no photo of that yet.
 
+> [!NOTE]
+> This page is about **0.6.11**, the version in the Homebrew repository [`nis057489/SPAppstore-Repo`](https://github.com/nis057489/SPAppstore-Repo). Its code is on the branch `testing`; the branch `main` still has the code of 0.5.1.
+
 > [!CAUTION]
 > **Installing unofficial software can permanently damage your car's head unit.** This software is provided as is, with no
 > warranty. You use it entirely at your own risk, and the authors accept no responsibility for any damage.
@@ -30,6 +33,17 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > 0.5.1 ran for a minute and a half, standing still, with one iPhone connection and the reversing camera twice; 0.5.0 before it with the
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
+>
+> **0.6.11 has run in the same car, and [pinch to zoom](#two-fingers-on-carplay) worked there.** The slide with two fingers did not lead out of CarPlay. 0.6.11 is for the IHU 3.0 too, but there it has only run in an emulator. New in 0.6.11: on an IHU 3.2 the iPhone is really told of the second finger; with 0.6.10, in our car, two fingers did nothing. New in 0.6.10: [two fingers on CarPlay](#two-fingers-on-carplay),
+> off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
+> a long line in the log no longer ends the app; CarPlay can be stopped while a picture is being copied; and far less is read from the car's CarPlay program while nobody touches the screen. New in 0.6.8, for the IHU 3.0 only and all from mazzarin's Mjolnir 0.1.26: the pictures go straight into
+> the display, which showed 50 to 55 a second in mazzarin's car in place of about 30; until that is on, scrolling goes in even steps; and an iPhone that takes the screen by itself does not close the app any more. New in 0.6.7, for the IHU 3.0 only: the iPhone is asked
+> for up to 60 pictures a second in place of 30, and a thread of its own draws them. That is from mazzarin's [Mjolnir](https://github.com/mazzarin/sensus-apps), which scrolls more smoothly, as owners of an IHU 3.0 told us.
+> 0.6.4-beta showed CarPlay in a car
+> with an IHU 3.0, as its owner told us, and 0.6.2-beta had one short drive in our 3.2. New in 0.6.6, by mazzarin: the radio goes on when the app is opened, and on an
+> IHU 3.0 CarPlay comes back after the reversing camera, and an iPhone that was connected already gets the full size without being unplugged. A test app that does the same has run
+> in one car with an IHU 3.0. The app's log also goes to the folder that other apps on the head unit can read. New since 0.6.0: CarPlay also comes back if the camera comes on again before it was back, which could close the app before. The first start asks
+> whether you want the iPhone's map on the driver display. The processor has much less to do for each picture.
 
 > [!IMPORTANT]
 > **This project is not affiliated with Volvo or Apple in any way**, and **no Volvo VBF files or firmware are included or will be
@@ -37,8 +51,9 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 
 ## What you need
 
-* A Volvo with an **IHU 3.2** head unit, with CarPlay already enabled. Two builds of the car's CarPlay
-  program are known, `4971FD1F` and `0F5D5C05`; the second one has not been tried in a car with this app yet. With any other the app changes nothing and says so.
+* A Volvo with an **IHU 3.2** or **IHU 3.0** head unit, with CarPlay already enabled. Three builds of the car's CarPlay program are known:
+  `4971FD1F` and `0F5D5C05` of an IHU 3.2, and `D9E75D0D` of an IHU 3.0. Only the first has been tried in a car with this app. With any other the app
+  changes nothing and shows its number: please [report that](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues), with your IHU version. An IHU 3.1 is not known yet.
 * **Lysview must not be installed.** It writes the same places in the head unit's memory, and so do all apps that are made on CarPlay Core.
   Next to one of them this app does nothing and says so.
 * A USB stick formatted as **FAT32**.
@@ -50,13 +65,13 @@ The part that shows CarPlay is a repository of its own, [CarPlay Core](https://g
 git submodule. So clone this repository with it; **Download ZIP** leaves it out:
 
 ```sh
-git clone --recurse-submodules https://github.com/nis057489/Sensus_Fullscreen_Carplay
+git clone -b testing --recurse-submodules https://github.com/nis057489/Sensus_Fullscreen_Carplay
 cd Sensus_Fullscreen_Carplay
 pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.5.1.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.11.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
@@ -76,18 +91,47 @@ If the car says *"a newer version is installed"*, build the file again with high
 
 ## Using it
 
-1. The first time, restart the head unit **without the iPhone**, open **CarPlay Full**, and connect the iPhone then. That gives
-   it the full size.
+1. The first time, restart the head unit **without the iPhone** and open **CarPlay Full**. It asks once whether you want
+   [the iPhone's map on the driver display](#the-map-on-the-driver-display-experiment). Answer, and connect the iPhone then. That gives it the full size.
 2. From then on, open the app. That is all.
 3. The home button leads out of full view. CarPlay goes on in the tile until you close the tile or open another app there.
+
+### Two fingers on CarPlay
+
+It is off until you turn it on. Zooming worked in one car, an XC40 with an IHU 3.2. It is made for all three known builds of the car's CarPlay program, IHU 3.2 and 3.0, but nobody has told us yet how it goes on a 3.0.
+
+1. Unplug the iPhone. The app says **Connect the iPhone.**
+2. In full view, choose **On** beside **Two fingers on CarPlay**. The button at the bottom of the tile leads there.
+3. Connect the iPhone.
+
+* **Zoom**: in apps that have it for CarPlay. Apple Maps needs iOS 26.
+* **Slide both fingers to the left or right**: this is meant to lead out of CarPlay, but **it does not work yet**, although the app says so. Use the home button.
+
+If CarPlay takes no touches with it, unplug the iPhone and choose **Off**. If the head unit has a CarPlay library that is not known, the app says so and changes nothing.
+Please try it while parked, and tell us how it went, with the app's log (`[pinch]`).
+
+### On an IHU 3.0
+
+* CarPlay is shown **in full view only**. The home button ends it, and the button in the tile leads back.
+* The iPhone is asked for up to 60 pictures a second. **After an update from 0.6.6 or older, unplug the iPhone once and connect it again**, as it learns the number only then. If this does not go well
+  on your unit, the app goes back to 30 by itself.
+* The pictures go straight into the display once drawing has gone well for 20 seconds, from the next time CarPlay comes up: after the reversing camera, or when you open the app again. The app first compares
+  them with what the unit draws, and goes back by itself if anything is not right. There is no switch for it.
+* The app's log says how evenly the pictures came and were shown while you scrolled (`[path]`, `[ways]` and `[direct]`). There are only numbers in it. If it is not smooth, please send us that log.
+* There is no map on the driver display, so the first start does not ask about it.
+* After the reversing camera CarPlay comes back by itself. This has only been tried with a test app, so please try it while parked first.
+* An iPhone that was connected before the app was opened is made to connect once more, which takes about 10 seconds. Not during a call. If it does not come
+  back, the app says so: unplug it and connect it again.
 
 ### The map on the driver display (experiment)
 
 > [!WARNING]
 > It may stutter, freeze or stop CarPlay, and the head unit may restart. It is off until you turn it on.
 
+The first start asks whether you want it, and says what else to do. To turn it on later:
+
 1. Unplug the iPhone. The app says **Connect the iPhone.**
-2. In full view, choose **On** under **Map on the driver display**. In the tile, a tap on that leads to full view.
+2. In full view, choose **On** beside **Map on the driver display**. In the tile, **Map and two fingers** leads there.
 3. In the car's own **Settings**, open **My Car**, **Displays**, **Driver Display Information** and choose **Show Map**. The names may differ a little.
    The driver display then shows the car's own map without a destination, and the iPhone's takes its place. Without this setting the map goes
    away as soon as the iPhone guides.
@@ -115,7 +159,7 @@ Good to know:
   size** sets it again.
 * The reversing camera, calls and messages of the car come first. CarPlay comes back after them, in full view if it was there before.
 * The app keeps the logs of its last three runs in its own folder on the head unit. It copies them to a USB stick only if you have
-  made a folder named `CarPlay-logs` on it, and sends them nowhere.
+  made a folder named `CarPlay-logs` on it, and sends them nowhere. The log is also in `\HDD3\homebrew\logs\CarPlayFull` on the head unit, where other apps can read it. It does not say where you touched.
 * You are responsible for driving safely and for the law where you drive.
 
 ## How it works
@@ -138,7 +182,8 @@ pip install PySide6 "unicorn>=2"
 ```sh
 python carplay-core/build.py --app .
 python tests/test_page.py
-APP_PKG=build/pkg python carplay-core/tests/test_unit.py
+python carplay-core/build.py --app . --fake30
+python tests/unit.py
 ```
 
 ## Licence
