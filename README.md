@@ -23,7 +23,7 @@ What is different from Lysview:
 These are the app's own pages, rendered on a PC. While CarPlay runs, its picture fills the whole area instead; there is no photo of that yet.
 
 > [!NOTE]
-> This page is about **0.6.17**, the version in the Homebrew repository [`nis057489/SPAppstore-Repo`](https://github.com/nis057489/SPAppstore-Repo). Its code is on the branch `testing`; the branch `main` still has the code of 0.5.1.
+> This page is about **0.6.18**, the version in the Homebrew repository [`nis057489/SPAppstore-Repo`](https://github.com/nis057489/SPAppstore-Repo). Its code is on the branch `testing`; the branch `main` still has the code of 0.5.1.
 
 > [!CAUTION]
 > **Installing unofficial software can permanently damage your car's head unit.** This software is provided as is, with no
@@ -34,7 +34,7 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
 >
-> **0.6.16 has run in our car, with an IHU 3.2.** New in 0.6.17: the head unit tells the iPhone, or a wireless adapter, which of its two screens is the driver display. In ppftt's car, with an IHU 3.2, the map then came with a Carlinkit Mini Ultra 3; not every adapter shows it. Owners who tried the change told us that it works. New in 0.6.16: the slide with two fingers is taken out again, as it got in the way of [zooming](#two-fingers-on-carplay). New since 0.6.11: turning two fingers off works at once; unplugging the iPhone during a touch
+> **0.6.16 has run in our car, with an IHU 3.2.** New in 0.6.18: the map on the driver display also with the car's CarPlay program `0F5D5C05`, and there CarPlay keeps its full size from the second connection on. That has not been tried in a car yet; for all other cars nothing has changed. New in 0.6.17: the head unit tells the iPhone, or a wireless adapter, which of its two screens is the driver display. In ppftt's car, with an IHU 3.2, the map then came with a Carlinkit Mini Ultra 3; not every adapter shows it. Owners who tried the change told us that it works. New in 0.6.16: the slide with two fingers is taken out again, as it got in the way of [zooming](#two-fingers-on-carplay). New since 0.6.11: turning two fingers off works at once; unplugging the iPhone during a touch
 > with two fingers can no longer end the car's CarPlay program; as the app closes, nothing is written to memory that the car may have given to something else; and a pulled cable is no longer taken for harm done by the map. For the IHU 3.0: the map on the
 > driver display, which works in a car with a wired iPhone, as its owner told us; and, **not run in a car yet**, wireless adapters and head units with the CarPlay program of July 2018, see [below](#on-an-ihu-30). New in 0.6.11: on an IHU 3.2 the iPhone is really told of the second finger; with 0.6.10, in our car, two fingers did nothing. New in 0.6.10: zooming with two fingers,
 > off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
@@ -73,7 +73,7 @@ pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.6.17.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.18.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
@@ -144,7 +144,7 @@ The first start asks whether you want it, and says what else to do. To turn it o
 4. Connect the iPhone.
 
 The iPhone's own map is there whatever is open in CarPlay, and the choice is kept. If CarPlay falls behind beside it, the map goes away until
-the iPhone connects again. To turn it off, unplug the iPhone and choose **Off**. There is no map with the car's CarPlay program `0F5D5C05`.
+the iPhone connects again. To turn it off, unplug the iPhone and choose **Off**. From 0.6.18 on it is there with the car's CarPlay program `0F5D5C05` too; that has not been tried in a car yet.
 
 Good to know:
 
