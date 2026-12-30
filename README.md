@@ -22,6 +22,9 @@ What is different from Lysview:
 
 These are the app's own pages, rendered on a PC. While CarPlay runs, its picture fills the whole area instead; there is no photo of that yet.
 
+> [!NOTE]
+> This page is about **0.6.11**, the version in the Homebrew repository [`nis057489/SPAppstore-Repo`](https://github.com/nis057489/SPAppstore-Repo). Its code is on the branch `testing`; the branch `main` still has the code of 0.5.1.
+
 > [!CAUTION]
 > **Installing unofficial software can permanently damage your car's head unit.** This software is provided as is, with no
 > warranty. You use it entirely at your own risk, and the authors accept no responsibility for any damage.
@@ -31,8 +34,8 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
 >
-> **0.6.11, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.11: on an IHU 3.2 the iPhone is really told of the second finger; with 0.6.10, in our car, two fingers did nothing. New in 0.6.10: [two fingers on CarPlay](#two-fingers-on-carplay-new-not-tried-in-a-car-yet),
-> to zoom and to leave CarPlay, off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
+> **0.6.11 has run in the same car, and [pinch to zoom](#two-fingers-on-carplay) worked there.** The slide with two fingers did not lead out of CarPlay. 0.6.11 is for the IHU 3.0 too, but there it has only run in an emulator. New in 0.6.11: on an IHU 3.2 the iPhone is really told of the second finger; with 0.6.10, in our car, two fingers did nothing. New in 0.6.10: [two fingers on CarPlay](#two-fingers-on-carplay),
+> off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
 > a long line in the log no longer ends the app; CarPlay can be stopped while a picture is being copied; and far less is read from the car's CarPlay program while nobody touches the screen. New in 0.6.8, for the IHU 3.0 only and all from mazzarin's Mjolnir 0.1.26: the pictures go straight into
 > the display, which showed 50 to 55 a second in mazzarin's car in place of about 30; until that is on, scrolling goes in even steps; and an iPhone that takes the screen by itself does not close the app any more. New in 0.6.7, for the IHU 3.0 only: the iPhone is asked
 > for up to 60 pictures a second in place of 30, and a thread of its own draws them. That is from mazzarin's [Mjolnir](https://github.com/mazzarin/sensus-apps), which scrolls more smoothly, as owners of an IHU 3.0 told us.
@@ -62,7 +65,7 @@ The part that shows CarPlay is a repository of its own, [CarPlay Core](https://g
 git submodule. So clone this repository with it; **Download ZIP** leaves it out:
 
 ```sh
-git clone --recurse-submodules https://github.com/nis057489/Sensus_Fullscreen_Carplay
+git clone -b testing --recurse-submodules https://github.com/nis057489/Sensus_Fullscreen_Carplay
 cd Sensus_Fullscreen_Carplay
 pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
@@ -93,16 +96,16 @@ If the car says *"a newer version is installed"*, build the file again with high
 2. From then on, open the app. That is all.
 3. The home button leads out of full view. CarPlay goes on in the tile until you close the tile or open another app there.
 
-### Two fingers on CarPlay (new, not tried in a car yet)
+### Two fingers on CarPlay
 
-It is off until you turn it on. Nobody has tried it in a car, so it may not work at all. It is made for all three known builds of the car's CarPlay program, IHU 3.2 and 3.0.
+It is off until you turn it on. Zooming worked in one car, an XC40 with an IHU 3.2. It is made for all three known builds of the car's CarPlay program, IHU 3.2 and 3.0, but nobody has told us yet how it goes on a 3.0.
 
 1. Unplug the iPhone. The app says **Connect the iPhone.**
 2. In full view, choose **On** beside **Two fingers on CarPlay**. The button at the bottom of the tile leads there.
 3. Connect the iPhone.
 
 * **Zoom**: in apps that have it for CarPlay. Apple Maps needs iOS 26.
-* **Slide both fingers to the left or right**: that leads out of CarPlay, as the home button does.
+* **Slide both fingers to the left or right**: this is meant to lead out of CarPlay, but **it does not work yet**, although the app says so. Use the home button.
 
 If CarPlay takes no touches with it, unplug the iPhone and choose **Off**. If the head unit has a CarPlay library that is not known, the app says so and changes nothing.
 Please try it while parked, and tell us how it went, with the app's log (`[pinch]`).
