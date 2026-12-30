@@ -31,7 +31,8 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
 >
-> **0.6.9, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
+> **0.6.10, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.10: [two fingers on CarPlay](#two-fingers-on-carplay-new-not-tried-in-a-car-yet),
+> to zoom and to leave CarPlay, off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
 > a long line in the log no longer ends the app; CarPlay can be stopped while a picture is being copied; and far less is read from the car's CarPlay program while nobody touches the screen. New in 0.6.8, for the IHU 3.0 only and all from mazzarin's Mjolnir 0.1.26: the pictures go straight into
 > the display, which showed 50 to 55 a second in mazzarin's car in place of about 30; until that is on, scrolling goes in even steps; and an iPhone that takes the screen by itself does not close the app any more. New in 0.6.7, for the IHU 3.0 only: the iPhone is asked
 > for up to 60 pictures a second in place of 30, and a thread of its own draws them. That is from mazzarin's [Mjolnir](https://github.com/mazzarin/sensus-apps), which scrolls more smoothly, as owners of an IHU 3.0 told us.
@@ -67,7 +68,7 @@ pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.6.9.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.10.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
@@ -92,6 +93,20 @@ If the car says *"a newer version is installed"*, build the file again with high
 2. From then on, open the app. That is all.
 3. The home button leads out of full view. CarPlay goes on in the tile until you close the tile or open another app there.
 
+### Two fingers on CarPlay (new, not tried in a car yet)
+
+It is off until you turn it on. Nobody has tried it in a car, so it may not work at all. It is made for all three known builds of the car's CarPlay program, IHU 3.2 and 3.0.
+
+1. Unplug the iPhone. The app says **Connect the iPhone.**
+2. In full view, choose **On** beside **Two fingers on CarPlay**. The button at the bottom of the tile leads there.
+3. Connect the iPhone.
+
+* **Zoom**: in apps that have it for CarPlay. Apple Maps needs iOS 26.
+* **Slide both fingers to the left or right**: that leads out of CarPlay, as the home button does.
+
+If CarPlay takes no touches with it, unplug the iPhone and choose **Off**. If the head unit has a CarPlay library that is not known, the app says so and changes nothing.
+Please try it while parked, and tell us how it went, with the app's log (`[pinch]`).
+
 ### On an IHU 3.0
 
 * CarPlay is shown **in full view only**. The home button ends it, and the button in the tile leads back.
@@ -113,7 +128,7 @@ If the car says *"a newer version is installed"*, build the file again with high
 The first start asks whether you want it, and says what else to do. To turn it on later:
 
 1. Unplug the iPhone. The app says **Connect the iPhone.**
-2. In full view, choose **On** under **Map on the driver display**. In the tile, a tap on that leads to full view.
+2. In full view, choose **On** beside **Map on the driver display**. In the tile, **Map and two fingers** leads there.
 3. In the car's own **Settings**, open **My Car**, **Displays**, **Driver Display Information** and choose **Show Map**. The names may differ a little.
    The driver display then shows the car's own map without a destination, and the iPhone's takes its place. Without this setting the map goes
    away as soon as the iPhone guides.

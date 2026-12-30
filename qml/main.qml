@@ -32,9 +32,10 @@ Item {
     property int dimRate: 0                       // pictures a second that were chosen, 0: never
     property int dimChip: 0                       // 1: the car's video chip decodes the map, 0: the processor
     property int route: 0                         // who guides a route: 0 nobody, 1 the iPhone, 2 the car's own navigation, which ends the iPhone's
+    property int pinch: 0                         // two fingers on CarPlay: 0 off, 1 waits for the iPhone, 2 it has to be connected again, 3 on; -1: not on this unit, -2: not with this iPhone (PINCH_ in carplay_core.h)
     property int lent: 0                          // 1: the reversing camera, a call or a dark screen has the screen, 2: for three seconds after that
     signal fullScreenAsked()
-    signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor
+    signal command(int what, int value)           // 1: the full size, from the iPhone's next connection on; 2: show CarPlay, 0 ends it; 3: a finger comes down on it; 4: the map on the driver display, 30 or 60 a second, 0 off; 5: 1 the video chip decodes it, 0 the processor; 6: 2 or 1 fingers
     property bool large: size === 1 || size === 2 // what is wanted
     property bool full: layoutState === 4
     property bool shown: layoutState === 3 || layoutState === 4      // not by way of `full`, which may be a moment behind
@@ -125,6 +126,18 @@ Item {
         return "Unplug the iPhone and connect it again."
     }
 
+    // The iPhone learns of the second finger when it connects too. After a slide to the side the unit shows its home screen.
+    property string pinchSays: {
+        if (pinch === -2) return "This iPhone could not be told of it. One finger works as before."
+        if (pinch === -1) return "This car's CarPlay library is not known yet, so nothing was changed."
+        if (pinch === 0) return "New, and not tried in a car yet. If CarPlay takes no touches with it, turn it off here."
+        if (pinch === 2) return "Unplug the iPhone and connect it again."
+        return "Zoom, or slide both fingers to the side to leave CarPlay. Apple Maps needs iOS 26 to zoom."
+    }
+
+    // what can be chosen: in full view, while CarPlay is not on the screen
+    property bool choices: full && !showing && !setup && car > 0 && live !== 1 && live !== 3 && !goLive.running && !asked.running
+
     Rectangle {
         id: box
         objectName: "box"
@@ -137,7 +150,7 @@ Item {
         Column {
             id: middle
             visible: !plane.showing && !(plane.setup && plane.full)
-            anchors.centerIn: parent; anchors.verticalCenterOffset: (plane.freeY - plane.safeY) / 2 - (dimPart.visible ? 190 : 0)
+            anchors.centerIn: parent; anchors.verticalCenterOffset: (plane.freeY - plane.safeY) / 2 - (plane.choices ? choice.height / 2 + 18 : 0)
             width: parent.width - 72
             spacing: 32
             Image { anchors.horizontalCenter: parent.horizontalCenter; width: 64; height: 64; source: "phone.png"; opacity: plane.car === 2 ? 1 : 0.5 }
@@ -188,36 +201,35 @@ Item {
         }
 
         Column {
-            id: dimPart
-            objectName: "dimPart"
-            visible: plane.full && !plane.under && !plane.showing && !plane.setup && plane.car > 0 && plane.live !== 1 && !goLive.running && !asked.running
+            id: choice
+            visible: plane.choices
             x: 36; width: parent.width - 72
             anchors.bottom: parent.bottom; anchors.bottomMargin: 36
-            spacing: 16
-            Text { text: "Map on the driver display"; color: T.text; font.pixelSize: 28 }
-            Row {
-                spacing: 12
-                Repeater {
-                    model: ["Off", "On"]
-                    Key {
-                        objectName: "dim" + index
-                        width: (dimPart.width - 12) / 2; height: 84; size: 28
-                        on: index === (plane.dim > 0 || plane.dim < -3 ? 1 : 0)
-                        label: modelData
-                        onTapped: if (index) plane.dimBest(); else plane.dimOff()
-                    }
-                }
+            spacing: 24
+            Choice {
+                objectName: "dimPart"
+                visible: !plane.under
+                width: parent.width
+                name: "dim"; label: "Map on the driver display"; says: plane.dimSays
+                on: plane.dim > 0 || plane.dim < -3
+                onChosen: if (yes) plane.dimBest(); else plane.dimOff()
             }
-            Text { objectName: "dimSays"; width: parent.width; height: 64; text: plane.dimSays; color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap }
+            Choice {
+                objectName: "pinchPart"
+                width: parent.width
+                name: "pinch"; label: "Two fingers on CarPlay"; says: plane.pinchSays
+                on: plane.pinch > 0 || plane.pinch === -2
+                onChosen: plane.command(6, yes ? 2 : 1)
+            }
         }
 
         Key {                                      // the way there from the home screen, where there is no room for it
             objectName: "toDim"
-            visible: plane.layoutState === 3 && !plane.under && !plane.showing && (plane.setup || plane.car === 1 && plane.large && !goLive.running && !asked.running)
+            visible: plane.layoutState === 3 && !plane.showing && (plane.setup || plane.car === 1 && plane.large && !goLive.running && !asked.running)
             x: 36; width: parent.width - 72; height: 72; size: 28
             anchors.bottom: parent.bottom; anchors.bottomMargin: 24
             on: plane.setup
-            label: plane.setup ? "Continue" : "Map on the driver display"
+            label: plane.setup ? "Continue" : plane.under ? "Two fingers on CarPlay" : "Map and two fingers"
             onTapped: plane.toFull()
         }
 
