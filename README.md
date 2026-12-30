@@ -29,7 +29,7 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > **Installing unofficial software can permanently damage your car's head unit.** This software is provided as is, with no
 > warranty. You use it entirely at your own risk, and the authors accept no responsibility for any damage.
 >
-> It runs in cars with an **IHU 3.0** and an **IHU 3.2**, as owners told us. Our own is an XC40 with an IHU 3.2. 0.4.0 ran there for nine minutes, as 0.3.6 and with the map on the driver display.
+> It runs in cars with an **IHU 3.0**, **3.1** and **3.2**, as owners told us. Our own is an XC40 with an IHU 3.2. 0.4.0 ran there for nine minutes, as 0.3.6 and with the map on the driver display.
 > 0.5.1 ran for a minute and a half, standing still, with one iPhone connection and the reversing camera twice; 0.5.0 before it with the
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
@@ -51,9 +51,9 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 
 ## What you need
 
-* A Volvo with an **IHU 3.2** or **IHU 3.0** head unit, with CarPlay already enabled. Three builds of the car's CarPlay program are known:
+* A Volvo with an **IHU 3.0**, **3.1** or **3.2** head unit, with CarPlay already enabled. Three builds of the car's CarPlay program are known:
   `4971FD1F` and `0F5D5C05` of an IHU 3.2, and `D9E75D0D` of an IHU 3.0. We have the first in our own car. With any other the app
-  changes nothing and shows its number: please [report that](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues), with your IHU version. An IHU 3.1 is not known yet.
+  changes nothing and shows its number: please [report that](https://github.com/nis057489/Sensus_Fullscreen_Carplay/issues), with your IHU version.
 * **Lysview must not be installed.** It writes the same places in the head unit's memory, and so do all apps that are made on CarPlay Core.
   Next to one of them this app does nothing and says so.
 * A USB stick formatted as **FAT32**.
