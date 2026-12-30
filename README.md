@@ -31,7 +31,7 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
 >
-> **0.6.10, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.10: [two fingers on CarPlay](#two-fingers-on-carplay-new-not-tried-in-a-car-yet),
+> **0.6.11, on the branch `testing`, is for the IHU 3.0 too. It has not run in any car yet**, only in an emulator. New in 0.6.11: on an IHU 3.2 the iPhone is really told of the second finger; with 0.6.10, in our car, two fingers did nothing. New in 0.6.10: [two fingers on CarPlay](#two-fingers-on-carplay-new-not-tried-in-a-car-yet),
 > to zoom and to leave CarPlay, off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
 > a long line in the log no longer ends the app; CarPlay can be stopped while a picture is being copied; and far less is read from the car's CarPlay program while nobody touches the screen. New in 0.6.8, for the IHU 3.0 only and all from mazzarin's Mjolnir 0.1.26: the pictures go straight into
 > the display, which showed 50 to 55 a second in mazzarin's car in place of about 30; until that is on, scrolling goes in even steps; and an iPhone that takes the screen by itself does not close the app any more. New in 0.6.7, for the IHU 3.0 only: the iPhone is asked
@@ -68,7 +68,7 @@ pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.6.10.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.11.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
