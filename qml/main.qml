@@ -8,7 +8,7 @@
 // Only the first start is different: it asks once whether the map is wanted on the driver display, as nobody would find that otherwise.
 //
 // On an IHU 3.0 (`under`) the picture lies under this page and only in full view. So the page is see-through there, the tile leads to full view, and
-// there is no map for the driver display, nor a question about it.
+// the map for the driver display is not asked about, as it is new there: it can be chosen like the two fingers.
 import QtQuick 2.0
 import "Theme.js" as T
 
@@ -118,6 +118,7 @@ Item {
         if (dim === -2) return "The car's CarPlay program is out of reach."
         if (dim === -1) return "The iPhone did not connect with it, so it was turned off."
         if (dim > 0 && route === 2) return "The car's own navigation is guiding, which ends the iPhone's route. Cancel it there."
+        if (dim === 0 && under) return "New on this unit: try it while parked. It may stutter, freeze or stop CarPlay. If it does, turn it off here."
         if (dim === 0) return "An experiment: it may stutter, freeze or stop CarPlay. If it does, turn it off here."
         if (dim === 1) return "Show the car's own map on the driver display, but start no route in it. Then connect the iPhone."
         if (dim === 3) return "Asking the iPhone for its map."
@@ -126,13 +127,13 @@ Item {
         return "Unplug the iPhone and connect it again."
     }
 
-    // The iPhone learns of the second finger when it connects too. After a slide to the side the unit shows its home screen.
+    // The iPhone learns of the second finger when it connects too.
     property string pinchSays: {
         if (pinch === -2) return "This iPhone could not be told of it. One finger works as before."
         if (pinch === -1) return "This car's CarPlay library is not known yet, so nothing was changed."
-        if (pinch === 0) return "New, and not tried in a car yet. If CarPlay takes no touches with it, turn it off here."
+        if (pinch === 0) return "New. Zooming works in a car with an IHU 3.2. If CarPlay takes no touches with it, turn it off here."
         if (pinch === 2) return "Unplug the iPhone and connect it again."
-        return "Zoom, or slide both fingers to the side to leave CarPlay. Apple Maps needs iOS 26 to zoom."
+        return "Zoom with two fingers. Apple Maps needs iOS 26 for it."
     }
 
     // what can be chosen: in full view, while CarPlay is not on the screen
@@ -208,7 +209,6 @@ Item {
             spacing: 24
             Choice {
                 objectName: "dimPart"
-                visible: !plane.under
                 width: parent.width
                 name: "dim"; label: "Map on the driver display"; says: plane.dimSays
                 on: plane.dim > 0 || plane.dim < -3
@@ -229,7 +229,7 @@ Item {
             x: 36; width: parent.width - 72; height: 72; size: 28
             anchors.bottom: parent.bottom; anchors.bottomMargin: 24
             on: plane.setup
-            label: plane.setup ? "Continue" : plane.under ? "Two fingers on CarPlay" : "Map and two fingers"
+            label: plane.setup ? "Continue" : "Map and two fingers"
             onTapped: plane.toFull()
         }
 
@@ -241,6 +241,12 @@ Item {
             color: T.text2; font.pixelSize: 24; wrapMode: Text.WordWrap
             text: "For the full size, unplug the iPhone and connect it again. If it stays small, restart the screen without the iPhone."
         }
-        MouseArea { objectName: "touch"; anchors.fill: parent; enabled: plane.showing; onPressed: if (plane.full) plane.command(3, 1); onClicked: if (!plane.full) plane.toFull() }
+        MouseArea {
+            objectName: "touch"
+            anchors.fill: parent; enabled: plane.showing
+            property bool inFull: false               // a finger that came down in full view and lets go on the home screen is no tap there
+            onPressed: { inFull = plane.full; if (inFull) plane.command(3, 1) }
+            onClicked: if (!inFull && !plane.full) plane.toFull()
+        }
     }
 }
