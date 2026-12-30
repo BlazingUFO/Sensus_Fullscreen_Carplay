@@ -34,7 +34,7 @@ These are the app's own pages, rendered on a PC. While CarPlay runs, its picture
 > camera four times. The fix for the car's own CarPlay page after the camera has only run in the emulator so far, as the car did not
 > open that page in those runs.
 >
-> **0.6.16 has run in our car, with an IHU 3.2.** New in 0.6.16: the slide with two fingers is taken out again, as it got in the way of [zooming](#two-fingers-on-carplay). New since 0.6.11: turning two fingers off works at once; unplugging the iPhone during a touch
+> **0.6.16 has run in our car, with an IHU 3.2.** New in 0.6.17, a test version: the head unit tells the iPhone, or a wireless adapter, which of its two screens is the driver display. In ppftt's car, with an IHU 3.2, the map then came with a Carlinkit Mini Ultra 3; not every adapter shows it. New in 0.6.16: the slide with two fingers is taken out again, as it got in the way of [zooming](#two-fingers-on-carplay). New since 0.6.11: turning two fingers off works at once; unplugging the iPhone during a touch
 > with two fingers can no longer end the car's CarPlay program; as the app closes, nothing is written to memory that the car may have given to something else; and a pulled cable is no longer taken for harm done by the map. For the IHU 3.0: the map on the
 > driver display, which works in a car with a wired iPhone, as its owner told us; and, **not run in a car yet**, wireless adapters and head units with the CarPlay program of July 2018, see [below](#on-an-ihu-30). New in 0.6.11: on an IHU 3.2 the iPhone is really told of the second finger; with 0.6.10, in our car, two fingers did nothing. New in 0.6.10: zooming with two fingers,
 > off until you turn it on; CarPlay also comes back if the iPhone was unplugged or connected while the reversing camera was on; and a finger that was not meant for CarPlay is not taken for a new touch when the other one leaves. New in 0.6.9: on an IHU 3.2 the second iPhone, or the same one connected again, gets the full size too;
@@ -73,7 +73,7 @@ pip install ziglang pillow
 python carplay-core/build.py --app . usb AA
 ```
 
-This makes one file, `build/usb/CarPlayF_v0.6.16.vbf`.
+This makes one file, `build/usb/CarPlayF_v0.6.17.vbf`.
 
 `AA` are the version letters: two capital letters. The car skips a file whose letters it already has, so **use higher ones for
 every new file** (`AB`, `AC`, ... `BA`). Other community apps installed from USB can use the same part number (31667039), so also
