@@ -7,9 +7,9 @@ Apple CarPlay in full view on Volvo's Sensus head unit: 748 × 856 pixels instea
 * Optional: the iPhone's map on the driver display.
 * Optional: pinch to zoom.
 
-| Opening | iPhone connected | Tile, no iPhone |
+| Settings | What the map shows | Tile on the home screen |
 |---|---|---|
-| ![Opening CarPlay](docs/opening.png) | ![The iPhone is connected, with a CarPlay button](docs/connected.png) | ![Connect the iPhone](docs/tile.png) |
+| ![Switches for the map on the driver display and for two fingers](docs/settings.png) | ![Choices for the map, the next turn, the border, the time of arrival and the zoom](docs/map-settings.png) | ![Connect the iPhone, and a button to the settings](docs/tile.png) |
 
 > [!CAUTION]
 > This is unofficial software for your car's head unit. It comes with no warranty, and you use it at your own risk.
@@ -35,14 +35,14 @@ If the app says it doesn't know your car's CarPlay program, [open an issue](http
 ## First start
 
 1. Restart the head unit with the iPhone unplugged.
-2. Open **CarPlay Full** and answer its question about the map.
+2. Open **CarPlay Full**. On an IHU 3.1 or 3.2 it asks whether you want the [map on the driver display](#map-on-the-driver-display).
 3. Connect the iPhone.
 
 After that, just open the app.
 
 ## Settings
 
-The settings show in full view while **no iPhone is connected**. They take effect when you connect it.
+Unplug the iPhone and open the app. From the tile, tap **Map and two fingers**. Changes take effect when you connect the iPhone again.
 
 <a id="the-map-on-the-driver-display-experiment"></a>
 ### Map on the driver display
@@ -53,7 +53,7 @@ This is experimental: it can stutter, or stop CarPlay.
 2. In the car, open **Settings > My Car > Displays > Driver Display Information** and choose **Show Map**.
 3. Connect the iPhone. Don't start a route in the car's own navigation, as that ends the iPhone's route.
 
-**What the map shows** lets you choose the map, the turns or both, where the next turn sits, the border around it, the time of arrival and the zoom. These are made for Apple Maps. Google Maps may ignore all but the zoom, and Waze has no zoom.
+**What the map shows** (version 0.8.3 and later) lets you choose the map, the turns or both, where the next turn sits, the border around it, the time of arrival and the zoom. These are made for Apple Maps. Google Maps may ignore all but the zoom, and Waze has no zoom.
 
 Not every wireless adapter passes the map on. If yours doesn't, try a cable.
 
