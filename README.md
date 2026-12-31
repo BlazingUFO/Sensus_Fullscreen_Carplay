@@ -191,6 +191,15 @@ python carplay-core/build.py --app . --fake30
 python tests/unit.py
 ```
 
+## Stargazers
+
+<a href="https://star-history.com/#nis057489/Sensus_Fullscreen_Carplay&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=nis057489/Sensus_Fullscreen_Carplay&type=Date&theme=dark">
+    <img alt="Stars of this repository over time" src="https://api.star-history.com/svg?repos=nis057489/Sensus_Fullscreen_Carplay&type=Date">
+  </picture>
+</a>
+
 ## Licence
 
 * The app is under the [GPL 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt).
