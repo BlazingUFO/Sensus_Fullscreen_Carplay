@@ -99,6 +99,13 @@ def tap(name):
     QTest.qWait(30)
 
 
+def over(name, change):
+    """a finger comes down, the page changes, and the finger lets go at the same place"""
+    item = part(name); at = item.mapToScene(QPoint(int(item.width() / 2), int(item.height() / 2))).toPoint()
+    QTest.mousePress(view, Qt.LeftButton, Qt.NoModifier, at); QTest.qWait(30); change()
+    QTest.mouseRelease(view, Qt.LeftButton, Qt.NoModifier, at); QTest.qWait(30)
+
+
 def did(what, *expected):
     """the commands since the last time"""
     check(what, commands == list(expected), commands); commands.clear()
@@ -113,6 +120,26 @@ says = lambda: part("says").property("text") if part("says").isVisible() else ""
 button = lambda: part("again").property("label") if part("again").isVisible() else ""
 wait = QTest.qWait
 
+shown = lambda name: part(name).isVisible()
+# the first start. Everything after this is with the answer that is remembered: off, and the video chip
+place(3); wait(700); did("the first start: CarPlay is not asked for, also while the car's program is looked for"); asked("nor full view", 0)
+tell(car=1, size=1); wait(600); asked("the question needs the room of full view, with or without an iPhone", 1); look("first, tile")
+check("until that is there, it leads on", says() == "One question before the first start." and shown("toDim") and part("toDim").property("label") == "Continue" and not button(), says()); tap("toDim"); asked("by a tap too", 1)
+place(4); wait(700); look("first, question"); check("then it asks", shown("ask") and not shown("steps") and not shown("dimPart") and not says() and not button()); did("and nothing goes on by itself")
+tell(car=2); wait(1700); did("not with an iPhone either"); check("it still asks", shown("ask")); full.clear()
+place(3); wait(1200); did("home without an answer: it waits"); check("and leads back", shown("toDim")); tap("toDim"); asked("to the question", 1); place(4); check("which is there", shown("ask"))
+tap("askYes"); did("yes: the processor, and 60 a second", (5, 0), (4, 60)); tell(dimRate=60, dim=2); look("first, steps"); check("what is left to do", shown("steps") and not shown("ask") and "Unplug" in part("step2").property("text"))
+wait(1700); did("CarPlay waits for that")
+place(2); commands.clear(); place(3); wait(600); asked("back from the car's settings: full view again", 1); place(4); check("with the steps", shown("steps")); did("and nothing asked for")
+tell(car=1, dim=1); look("first, unplugged"); check("now it is to be connected", part("step2").property("text").endswith("Connect the iPhone.")); tell(car=2); wait(700); did("it comes: CarPlay by itself", (2, 1)); check("and the steps are gone", not shown("steps"))
+tell(live=0); wait(1100); tell(dim=0, dimRate=0); place(2); commands.clear(); place(3); wait(700); did("turned off in the same run: not asked again", (2, 1)); wait(1100)
+root.setProperty("answered", False); tell(dimChip=0); place(4); check("another first start", shown("ask")); commands.clear(); tap("askNo"); check("no: remembered, as off and the video chip", commands == [(5, 1), (4, 0)], commands); commands.clear()
+wait(700); did("and CarPlay comes", (2, 1)); tell(dimChip=1); root.setProperty("answered", False); wait(1100); check("not asked at the next start", not shown("ask") and not root.property("waits"))
+root.setProperty("answered", False); tell(dimChip=0, dimRate=60, dim=1); check("nor where the map is on already, from an older version", not shown("ask"))
+tell(dimRate=0, dim=-1); did("a map that was given up counts as an answer", (5, 1)); tell(dimChip=1, dim=0); check("so it is not asked about", not shown("ask"))
+for car in (0, -1, -2, -3): tell(dimChip=0, car=car); check("car %d: no question" % car, not shown("ask") and not root.property("setup"))
+tell(car=1, dimChip=1); place(2); wait(1200); commands.clear(); full.clear()
+
 tell(car=2, size=2); commands.clear()
 place(3); wait(150); asked("the unit is left to finish its move first", 0)
 wait(500); asked("opened with an iPhone connected: full view, without a tap", 1); did("and CarPlay already starts", (2, 1))
@@ -123,6 +150,8 @@ tap("touch"); did("a finger on the picture is told", (3, 1)); asked("and is noth
 place(3); wait(1000); look("tile, live"); did("the home button: CarPlay goes on in the tile"); asked("and it stays there", 0)
 check("with nothing of the page over it", not says() and not button())
 tap("touch"); asked("a tap on the small picture leads to full view", 1); did("and is not passed on")
+place(4); over("touch", lambda: place(3)); did("a finger that is down as full view is left was down there", (3, 1)); asked("and is no tap on the small picture as it lets go", 0)
+tap("touch"); asked("the next tap is one", 1)
 place(4); place(3); wait(700); asked("and home again", 0)
 place(4); full.clear(); tell(lent=1); wait(300); place(3); wait(200); tell(lent=2); wait(600); asked("after the camera the app is on the home screen: full view by itself", 1)
 place(4); full.clear(); tell(lent=1); tell(lent=2); place(3); wait(600); asked("the same if the end is known first", 1); tell(lent=0)
@@ -140,16 +169,21 @@ tell(size=0); tap("again"); did("a tap sets the size too, if it is not", (1, 1),
 place(3); wait(1100); look("tile, ended"); check("the same in the tile", button() == "Try again"); commands.clear(); full.clear()
 
 tell(live=0, car=1, size=2); wait(1000); look("no iPhone"); check("no iPhone", says() == "Connect the iPhone." and not button(), (says(), button()))
-shown = lambda name: part(name).isVisible()
-check("in the tile there is a way to the driver display's map", shown("toDim") and not shown("dimPart")); full.clear(); commands.clear(); tap("toDim"); asked("it leads to full view", 1); did("and does nothing else")
+check("in the tile there is a way to the driver display's map", shown("toDim") and not shown("dimPart") and part("toDim").property("label") == "Map and two fingers"); full.clear(); commands.clear(); tap("toDim"); asked("it leads to full view", 1); did("and does nothing else")
 place(4); look("map, off"); check("there it can be turned on, and is off", shown("dimPart") and part("dim0").property("on") and not part("dim1").property("on") and not shown("toDim"))
 tap("dim1"); check("on: the processor, and 60 a second", commands == [(5, 0), (4, 60)], commands); commands.clear(); tell(dimRate=60, dim=1); look("map, on"); check("that is said", part("dim1").property("on") and not part("dim0").property("on") and "connect the iPhone" in part("dimSays").property("text"))
-tell(dim=0, dimRate=0, dimChip=1); tell(dim=1, dimRate=30); check("what 0.3.0 let one choose is changed once", commands == [(5, 0), (4, 60)], commands); commands.clear(); tell(dimRate=60, dimChip=0)
+tell(dim=0, dimRate=0, dimChip=1); commands.clear(); tell(dim=1, dimRate=30); check("what 0.3.0 let one choose is changed once", commands == [(5, 0), (4, 60)], commands); commands.clear(); tell(dimRate=60, dimChip=0)
 tell(route=2); look("map, the car guides"); check("a route in the car's own navigation: said what to do", "Cancel it" in part("dimSays").property("text")); tell(route=1); check("not for one of the iPhone's", "Cancel" not in part("dimSays").property("text"))
 for dim in (-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5): tell(dim=dim); look("map %d" % dim)
 tell(dim=-5); check("turned off for this connection only: the choice stays", part("dim1").property("on"))
 tell(dim=-3); check("not to be had: off", part("dim0").property("on"))
-tell(dim=1); tap("dim0"); did("off again", (4, 0)); tell(dim=0); check("and that is said", part("dim0").property("on"))
+tell(dim=1); commands.clear(); tap("dim0"); did("off again, and remembered as an answer", (5, 1), (4, 0)); tell(dim=0, dimRate=0, dimChip=1); check("and that is said", part("dim0").property("on"))
+check("two fingers: beside it, and off", shown("pinchPart") and part("pinch0").property("on") and not part("pinch1").property("on") and "Zooming works" in part("pinchSays").property("text"))
+tap("pinch1"); did("on", (6, 2)); tell(pinch=1); look("fingers, on"); check("that is said", part("pinch1").property("on") and not part("pinch0").property("on") and "Zoom with two" in part("pinchSays").property("text"))
+for pinch in (-2, -1, 0, 1, 2, 3): tell(pinch=pinch); look("fingers %d" % pinch); check("%d: %s" % (pinch, "on" if pinch in (-2, 1, 2, 3) else "off"), part("pinch1").property("on") == (pinch in (-2, 1, 2, 3)))
+tell(pinch=2); check("connected before: said what to do", "Unplug" in part("pinchSays").property("text")); tap("pinch0"); did("off again", (6, 1)); tell(pinch=0)
+for live in (-1, -2, -3, -4): tell(car=2, live=live); wait(1100); look("all of it, ended %d" % live)
+tell(car=1, live=0); wait(1100); commands.clear(); full.clear()
 tell(car=2); wait(700); tell(live=1); check("while CarPlay opens it is not there", not shown("dimPart")); tell(live=2, pictureHeight=856); check("nor over the picture", not shown("dimPart"))
 tell(live=0, pictureHeight=0, car=1); wait(1200); place(3); commands.clear(); full.clear()
 tell(car=2); wait(600); did("the iPhone comes: CarPlay by itself", (2, 1)); asked("in the tile, if that was open for long", 0)
@@ -157,9 +191,26 @@ place(2); commands.clear(); tell(car=1); place(3); wait(600); did("opened withou
 look("tile, no iPhone"); tell(car=2); wait(600); asked("until the iPhone is there", 1)
 commands.clear(); place(2); commands.clear(); place(3); place(2); wait(700); asked("closed at once: no full view", 0); did("and no CarPlay", (2, 0))
 place(4); tell(car=1, size=0); wait(1700); look("size left alone"); commands.clear(); tap("again"); did("after a bad start the size is set by a tap", (1, 1))
-for car, why in ((-1, "out of reach"), (-2, "another CarPlay program"), (-3, "Another CarPlay app"), (0, "Looking for")):
+for car, why in ((-1, "out of reach"), (-2, "not known yet"), (-3, "Another CarPlay app"), (0, "Looking for")):
     tell(car=car); look("car %d" % car); check(why, why in says() and not button(), (says(), button()))
-place(3); look("tile, Lysview"); 
+place(3); look("tile, Lysview")
+place(4); tell(car=-2, sum=0xD9E75D0D - (1 << 32)); look("unknown"); check("an unknown car: its number is there", "D9E75D0D" in says(), says()); place(3); look("tile, unknown"); check("in the tile too", "D9E75D0D" in says())
+
+# an IHU 3.0 at its first start: the picture is under the page and only in full view, and the map for the driver display is not asked about
+clear = lambda: part("box").property("color").alpha() == 0
+place(2); tell(car=0, live=0, size=0, pictureHeight=0, dim=0, dimRate=0, dimChip=0, route=0); root.setProperty("answered", False); wait(1200); commands.clear(); full.clear()
+place(3); wait(600); commands.clear(); tell(under=1); tell(car=1, size=2); wait(700); look("3.0, tile, no iPhone"); check("a 3.0: no question, no map, no button", says() == "Connect the iPhone." and not shown("ask") and not button(), (says(), button())); check("but the way to the two fingers", shown("toDim") and part("toDim").property("label") == "Map and two fingers"); asked("and nothing leads anywhere by itself", 0)
+tell(car=2); wait(700); asked("the iPhone comes: full view by itself", 1); did("and CarPlay, without a question", (2, 1)); place(4); check("no question in full view", not shown("ask"))
+tell(live=1); wait(1100); look("3.0, asking"); check("it says so, on a page that is not see-through", says() == "Opening CarPlay." and not clear(), says())
+tell(live=2, pictureHeight=856); look("3.0, live"); check("the page lets the picture through, with nothing over it", clear() and not says() and not button() and not shown("small") and not shown("dimPart") and not shown("pinchPart")); tap("touch"); did("a finger on it is told", (3, 1))
+if SHOTS is None: view.setColor("#ff00ff"); wait(60); c = view.grabWindow().pixelColor(384, 500).name(); check("all the way, down to what is behind the window", c == "#ff00ff", c); view.setColor("#ffffff")
+place(3); look("3.0, home"); check("home: nothing shows through, though the core has not ended it yet", not clear() and button() == "CarPlay" and says() == "CarPlay is shown in full view.", (says(), button())); tell(live=0, pictureHeight=0); check("nor after that", not clear() and button() == "CarPlay"); asked("and it stays there", 0)
+tap("again"); asked("the button leads back", 1); did("and asks for CarPlay", (2, 1)); place(4); tell(live=1); tell(live=2, pictureHeight=480); wait(1100); look("3.0, small"); check("a small picture says how it gets large", shown("small") and clear())
+tell(live=-3, pictureHeight=0); look("3.0, ended"); check("it ended: the page is back", not clear() and "sent no picture" in says() and button() == "Try again", says()); place(3); look("3.0, tile, ended"); tap("again"); asked("from the tile it is tried again in full view", 1); did("with CarPlay", (2, 1))
+place(4); commands.clear(); tell(car=2, live=3); look("3.0, once more"); check("it connects once more: said, and nothing to press", "once more" in says() and not button(), (says(), button()))
+tell(car=1); check("also while the iPhone is away", "once more" in says(), says()); tell(live=-5); look("3.0, not back"); check("it did not come back: what to do", "Unplug" in says(), says()); did("and nothing asked for meanwhile")
+tell(car=2); wait(700); did("connected again: CarPlay by itself", (2, 1)); wait(1100); tell(live=-3); commands.clear(); full.clear()
+place(4); tell(live=0, car=1); wait(1100); look("3.0, no iPhone"); check("no iPhone: the map can be chosen, is off, and is said to be new there", says() == "Connect the iPhone." and shown("dimPart") and part("dim0").property("on") and "try it while parked" in root.property("dimSays"), root.property("dimSays")); commands.clear(); tap("dim1"); did("a tap turns it on", (5, 0), (4, 60)); tap("dim0"); did("and off", (5, 1), (4, 0)); check("and two fingers too", shown("pinchPart")); commands.clear(); tap("pinch1"); did("which can be turned on", (6, 2)); tell(under=0); check("which a 3.2 has", shown("dimPart") or shown("ask"))
 warnings = [w for w in warnings if "Injection of parameters" not in w]      # Qt 6 wants another way to write it, which Qt 5.1 does not know
 check("no warnings from the page", not warnings, warnings)
 sys.exit(1 if failed else 0)
